@@ -1,6 +1,7 @@
 package com.pequenosartistas
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -105,7 +106,7 @@ internal fun ColouringLibraryScreen(
                 .background(Color.White, RoundedCornerShape(20.dp))
                 .border(1.dp, Color(0xFFE3E5EB), RoundedCornerShape(20.dp))
                 .pointerInput(chosen!!.id, colour, brush) {
-                    androidx.compose.foundation.gestures.detectDragGestures(
+                    detectDragGestures(
                         onDragStart = { current = listOf(it) },
                         onDrag = { change, _ -> current = current + change.position },
                         onDragEnd = { if (current.isNotEmpty()) { strokes = strokes + listOf(current); current = emptyList() } }
@@ -239,7 +240,7 @@ internal fun LearningGamesScreen(ink: Color, muted: Color, surface: Color) {
     Text("Pequeños retos de letras, números, animales y formas.", color = muted, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         games.forEachIndexed { i, g ->
-            FilterChip(selected = index == i, onClick = { index = i; selected = -1 }, label = { Text(g.first, fontSize = 11.sp) })
+            FilterChip(selected = index == i, onClick = { index = i; selected = -1 }, label = { Text(g.title, fontSize = 11.sp) })
         }
     }
     Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = surface), modifier = Modifier.fillMaxWidth()) {
