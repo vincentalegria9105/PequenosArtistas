@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -220,13 +221,15 @@ private fun drawTemplate(template: ColourTemplate, w: Float, h: Float) {
     }
 }
 
+private data class LearningGame(val title: String, val question: String, val answers: List<String>, val correct: Int, val explanation: String)
+
 @Composable
 internal fun LearningGamesScreen(ink: Color, muted: Color, surface: Color) {
     val games = listOf(
-        Triple("Letras", "¿Con qué letra empieza AVIÓN?", listOf("A", "M", "S"), 0, "Las palabras AVIÓN empiezan con A."),
-        Triple("Números", "¿Cuánto es 2 + 3?", listOf("4", "5", "6"), 1, "¡Muy bien! Dos más tres son cinco."),
-        Triple("Animales", "¿Qué animal hace MIAU?", listOf("Perro", "Gato", "Vaca"), 1, "El gato hace miau."),
-        Triple("Formas", "¿Cuántos lados tiene un triángulo?", listOf("2", "3", "4"), 1, "El triángulo tiene tres lados.")
+        LearningGame("Letras", "¿Con qué letra empieza AVIÓN?", listOf("A", "M", "S"), 0, "La palabra AVIÓN empieza con A."),
+        LearningGame("Números", "¿Cuánto es 2 + 3?", listOf("4", "5", "6"), 1, "¡Muy bien! Dos más tres son cinco."),
+        LearningGame("Animales", "¿Qué animal hace MIAU?", listOf("Perro", "Gato", "Vaca"), 1, "El gato hace miau."),
+        LearningGame("Formas", "¿Cuántos lados tiene un triángulo?", listOf("2", "3", "4"), 1, "El triángulo tiene tres lados.")
     )
     var index by remember { mutableIntStateOf(0) }
     var selected by remember { mutableIntStateOf(-1) }
@@ -242,14 +245,14 @@ internal fun LearningGamesScreen(ink: Color, muted: Color, surface: Color) {
     Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = surface), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(18.dp)) {
             Text("RETO ${index+1} DE 4", color = muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-            Text(game.second, color = ink, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 18.dp))
-            game.third.forEachIndexed { i, answer ->
+            Text(game.question, color = ink, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 18.dp))
+            game.answers.forEachIndexed { i, answer ->
                 Card(
-                    onClick = { if (selected == -1) { selected = i; if (i == game.fourth) score++ } },
+                    onClick = { if (selected == -1) { selected = i; if (i == game.correct) score++ } },
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                     colors = CardDefaults.cardColors(containerColor = when {
                         selected == -1 -> Color(0xFFF1EEFF)
-                        i == game.fourth -> Color(0xFFDDF7E5)
+                        i == game.correct -> Color(0xFFDDF7E5)
                         selected == i -> Color(0xFFFFE3E3)
                         else -> surface
                     }),
@@ -259,8 +262,8 @@ internal fun LearningGamesScreen(ink: Color, muted: Color, surface: Color) {
                 }
             }
             if (selected != -1) {
-                Text(if (selected == game.fourth) "¡Correcto! ⭐" else "¡Buen intento! Vamos a aprender.", color = ink, fontWeight = FontWeight.Bold)
-                Text(game.fifth, color = muted, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                Text(if (selected == game.correct) "¡Correcto! ⭐" else "¡Buen intento! Vamos a aprender.", color = ink, fontWeight = FontWeight.Bold)
+                Text(game.explanation, color = muted, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
             }
             Button(onClick = { index = (index + 1) % games.size; selected = -1 }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                 Text(if (index == games.lastIndex) "Volver a empezar" else "Siguiente reto")
