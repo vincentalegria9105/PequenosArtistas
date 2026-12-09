@@ -122,11 +122,10 @@ private fun PequenosArtistasApp() {
                         Text("La experiencia creativa principal está diseñada para funcionar sin conexión.", color = muted, modifier = Modifier.padding(top = 14.dp))
                     }
                     "Aprender" -> {
-                        listOf("🔤  Letras y primeras palabras", "🔢  Números y conteo", "🐾  Conoce los animales", "🔺  Formas y colores").forEach { label ->
-                            Card(Modifier.fillMaxWidth().padding(bottom = 10.dp), shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = surface)) {
-                                Text(label, Modifier.padding(20.dp), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            }
-                        }
+                        LearningGamesScreen(ink = ink, muted = muted, surface = surface)
+                    }
+                    "Colorear" -> {
+                        ColouringLibraryScreen(dark = dark, ink = ink, muted = muted, surface = surface, onBack = { tab = "Inicio" })
                     }
                     "Inicio" -> {
                         Card(shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = if (dark) Color(0xFF211B35) else Color(0xFFEDE8FF))) {
