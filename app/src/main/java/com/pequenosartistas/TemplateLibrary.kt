@@ -134,7 +134,7 @@ internal fun ColouringLibraryScreen(
     }
 }
 
-private fun drawTemplate(template: ColourTemplate, w: Float, h: Float) {
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawTemplate(template: ColourTemplate, w: Float, h: Float) {
     val ink = Color(0xFF252525)
     val sw = (w.coerceAtMost(h) / 38f).coerceAtLeast(2.5f)
     val cx = w / 2f
