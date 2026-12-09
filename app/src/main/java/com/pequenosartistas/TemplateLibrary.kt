@@ -102,7 +102,7 @@ internal fun ColouringLibraryScreen(
         var strokes by remember(chosen!!.id) { mutableStateOf(listOf<List<Offset>>()) }
         var current by remember(chosen!!.id) { mutableStateOf(listOf<Offset>()) }
         Canvas(
-            Modifier.fillMaxWidth().weight(1f).padding(vertical = 8.dp)
+            Modifier.fillMaxWidth().height(380.dp).padding(vertical = 8.dp)
                 .background(Color.White, RoundedCornerShape(20.dp))
                 .border(1.dp, Color(0xFFE3E5EB), RoundedCornerShape(20.dp))
                 .pointerInput(chosen!!.id, colour, brush) {
